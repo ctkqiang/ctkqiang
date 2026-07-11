@@ -1,4 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 50" width="800" height="50">
+  <!--
+    Cyber Fire Divider — Enhanced v2
+    Pure SMIL animation, GitHub README compatible
+
+    Enhancements over v1:
+    • Wave-animated main fire line (feTurbulence displacement)
+    • Rotating flame petal nodes
+    • Sine-wave traveling path for traveling embers
+    • More floating ember particles with varied timing
+    • Pulsing glow on center lotus node
+    • Animated cloud pattern with opacity breathing
+    • Additional cyan accent sparkles
+  -->
+
   <defs>
     <!-- Fire gradient for main line -->
     <linearGradient id="fireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -8,6 +23,24 @@
       <stop offset="60%" stop-color="#ff6600"/>
       <stop offset="85%" stop-color="#ffd700"/>
       <stop offset="100%" stop-color="#ffd700" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <!-- Animated fire gradient (color shift) -->
+    <linearGradient id="fireGradAnim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cc0000" stop-opacity="0.2">
+        <animate attributeName="stop-opacity" values="0.2;0.4;0.2" dur="3s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="15%" stop-color="#cc0000"/>
+      <stop offset="40%" stop-color="#ff6600">
+        <animate attributeName="stop-color" values="#ff6600;#ff8800;#ff6600" dur="2s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="60%" stop-color="#ff6600">
+        <animate attributeName="stop-color" values="#ff6600;#ffaa00;#ff6600" dur="2.5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="85%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#ffd700" stop-opacity="0.2">
+        <animate attributeName="stop-opacity" values="0.2;0.4;0.2" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+      </stop>
     </linearGradient>
 
     <!-- Cyan accent gradient -->
@@ -69,6 +102,15 @@
       </feMerge>
     </filter>
 
+    <!-- Wave distortion for main fire line -->
+    <filter id="waveDistort" x="-5%" y="-50%" width="110%" height="200%">
+      <feTurbulence type="turbulence" baseFrequency="0.02 0.08" numOctaves="2" seed="3" result="turb">
+        <animate attributeName="baseFrequency" values="0.02 0.08;0.025 0.1;0.02 0.08" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="seed" values="3;10;3" dur="8s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
     <!-- Flame/lotus petal shape -->
     <path id="flamePetal" d="M0,-6 C2,-5 3,-2 3,0 C3,2 1.5,4 0,5 C-1.5,4 -3,2 -3,0 C-3,-2 -2,-5 0,-6Z"/>
 
@@ -81,21 +123,39 @@
       <circle cx="28" cy="20" r="1" fill="#ff660008"/>
       <circle cx="50" cy="20" r="0.8" fill="#cc000006"/>
     </pattern>
+
+    <!-- Edge fade gradients -->
+    <linearGradient id="edgeFadeL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0a0a0f"/>
+      <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgeFadeR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0a0a0f" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0a0a0f"/>
+    </linearGradient>
   </defs>
 
   <!-- Background -->
   <rect width="800" height="50" fill="#0a0a0f"/>
 
-  <!-- Cloud pattern overlay -->
+  <!-- Cloud pattern overlay (with breathing opacity) -->
   <rect width="800" height="50" fill="url(#cloudPattern)" opacity="0.5">
     <animate attributeName="x" from="0" to="80" dur="20s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="10s" repeatCount="indefinite"/>
   </rect>
 
   <!-- Subtle horizontal haze -->
-  <rect x="0" y="20" width="800" height="10" fill="#ff6600" opacity="0.03" filter="url(#fireGlow)"/>
+  <rect x="0" y="20" width="800" height="10" fill="#ff6600" opacity="0.03" filter="url(#fireGlow)">
+    <animate attributeName="opacity" values="0.02;0.05;0.02" dur="5s" repeatCount="indefinite"/>
+  </rect>
 
-  <!-- Main fire line -->
-  <line x1="0" y1="25" x2="800" y2="25" stroke="url(#fireGrad)" stroke-width="2" stroke-linecap="round" filter="url(#fireGlow)"/>
+  <!-- Main fire line (with wave distortion) -->
+  <line x1="0" y1="25" x2="800" y2="25" stroke="url(#fireGradAnim)" stroke-width="2" stroke-linecap="round" filter="url(#waveDistort)"/>
+
+  <!-- Secondary fire line (thinner, slight offset, no distortion for contrast) -->
+  <line x1="20" y1="25" x2="780" y2="25" stroke="url(#fireGrad)" stroke-width="1" stroke-linecap="round" filter="url(#fireGlow)" opacity="0.4">
+    <animate attributeName="opacity" values="0.3;0.5;0.3" dur="2s" repeatCount="indefinite"/>
+  </line>
 
   <!-- Cyan accent line (offset) -->
   <line x1="40" y1="28" x2="760" y2="28" stroke="url(#cyanGrad)" stroke-width="0.8" stroke-linecap="round" filter="url(#cyanGlow)" opacity="0.7">
@@ -107,40 +167,61 @@
     <animate attributeName="opacity" values="0.3;0.6;0.3" dur="4s" repeatCount="indefinite"/>
   </line>
 
-  <!-- Flame/lotus decorative nodes -->
+  <!-- ===== Flame/lotus decorative nodes (with rotation) ===== -->
+
   <!-- Node 1 -->
   <g transform="translate(100, 25)" filter="url(#softGlow)">
-    <use href="#flamePetal" fill="#ff6600" opacity="0.8"/>
+    <use href="#flamePetal" fill="#ff6600" opacity="0.8">
+      <animateTransform attributeName="transform" type="rotate" values="0;360" dur="12s" repeatCount="indefinite"/>
+    </use>
     <animate attributeName="opacity" values="0.7;1;0.7" dur="2.5s" repeatCount="indefinite"/>
   </g>
 
   <!-- Node 2 -->
   <g transform="translate(250, 25)" filter="url(#softGlow)">
-    <use href="#flamePetal" fill="#ffd700" opacity="0.8" transform="scale(0.8)"/>
+    <use href="#flamePetal" fill="#ffd700" opacity="0.8" transform="scale(0.8)">
+      <animateTransform attributeName="transform" type="rotate" values="360;0" dur="15s" repeatCount="indefinite" additive="sum"/>
+    </use>
     <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
   </g>
 
-  <!-- Center node (larger, Ne Zha inspired) -->
+  <!-- Center node (larger, Ne Zha inspired — with pulsing glow ring) -->
   <g transform="translate(400, 25)" filter="url(#softGlow)">
-    <use href="#flamePetal" fill="#cc0000" transform="scale(1.3)"/>
-    <use href="#flamePetal" fill="#ff6600" transform="scale(0.9) rotate(45)"/>
-    <circle r="2" fill="#ffd700" opacity="0.9"/>
+    <use href="#flamePetal" fill="#cc0000" transform="scale(1.3)">
+      <animateTransform attributeName="transform" type="rotate" values="0;360" dur="10s" repeatCount="indefinite" additive="sum"/>
+    </use>
+    <use href="#flamePetal" fill="#ff6600" transform="scale(0.9) rotate(45)">
+      <animateTransform attributeName="transform" type="rotate" values="360;0" dur="8s" repeatCount="indefinite" additive="sum"/>
+    </use>
+    <circle r="2" fill="#ffd700" opacity="0.9">
+      <animate attributeName="r" values="1.5;3;1.5" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Pulsing glow ring -->
+    <circle r="6" fill="none" stroke="#ffd700" stroke-width="0.5" opacity="0">
+      <animate attributeName="r" values="3;8;3" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.4;0" dur="3s" repeatCount="indefinite"/>
+    </circle>
     <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
   </g>
 
   <!-- Node 4 -->
   <g transform="translate(550, 25)" filter="url(#softGlow)">
-    <use href="#flamePetal" fill="#ffd700" opacity="0.8" transform="scale(0.8)"/>
+    <use href="#flamePetal" fill="#ffd700" opacity="0.8" transform="scale(0.8)">
+      <animateTransform attributeName="transform" type="rotate" values="0;360" dur="14s" repeatCount="indefinite" additive="sum"/>
+    </use>
     <animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/>
   </g>
 
   <!-- Node 5 -->
   <g transform="translate(700, 25)" filter="url(#softGlow)">
-    <use href="#flamePetal" fill="#ff6600" opacity="0.8"/>
+    <use href="#flamePetal" fill="#ff6600" opacity="0.8">
+      <animateTransform attributeName="transform" type="rotate" values="360;0" dur="11s" repeatCount="indefinite"/>
+    </use>
     <animate attributeName="opacity" values="0.7;1;0.7" dur="3.2s" repeatCount="indefinite"/>
   </g>
 
-  <!-- Floating ember particles -->
+  <!-- ===== Floating ember particles (enhanced count & variety) ===== -->
   <circle r="1.2" fill="#ff6600" opacity="0">
     <animate attributeName="cx" values="150;155;148" dur="4s" repeatCount="indefinite"/>
     <animate attributeName="cy" values="25;12;8" dur="4s" repeatCount="indefinite"/>
@@ -198,58 +279,91 @@
     <animate attributeName="r" values="1;0.4;0" dur="4.8s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Traveling ember with spline easing -->
+  <!-- Extra embers for more density -->
+  <circle r="1.3" fill="#ff6600" opacity="0">
+    <animate attributeName="cx" values="120;116;124" dur="5.2s" begin="1s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="25;8;3" dur="5.2s" begin="1s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0" dur="5.2s" begin="1s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="1.3;0.5;0" dur="5.2s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle r="0.6" fill="#ffd700" opacity="0">
+    <animate attributeName="cx" values="680;684;677" dur="3.2s" begin="2s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="25;11;5" dur="3.2s" begin="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.8;0" dur="3.2s" begin="2s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="0.6;0.2;0" dur="3.2s" begin="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle r="0.9" fill="#cc0000" opacity="0">
+    <animate attributeName="cx" values="400;396;404" dur="4.6s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="25;36;42" dur="4.6s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.6;0" dur="4.6s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="0.9;0.3;0" dur="4.6s" begin="1.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle r="1.1" fill="#ff6600" opacity="0">
+    <animate attributeName="cx" values="250;254;247" dur="3.9s" begin="0.5s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="25;18;12" dur="3.9s" begin="0.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.65;0" dur="3.9s" begin="0.5s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="1.1;0.4;0" dur="3.9s" begin="0.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ===== Traveling ember with wave motion (left to right) ===== -->
   <g filter="url(#emberFilter)">
     <!-- Trail (multiple fading copies) -->
     <circle r="6" fill="#cc0000" opacity="0.3">
       <animate attributeName="cx" values="0;800" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
-      <animate attributeName="cy" values="25;25" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="25;23;27;23;27;25" dur="4s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.3;0.3;0" keyTimes="0;0.05;0.95;1" dur="4s" repeatCount="indefinite"/>
     </circle>
     <circle r="4" fill="#ff6600" opacity="0.5">
       <animate attributeName="cx" values="0;800" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
-      <animate attributeName="cy" values="25;25" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="25;23;27;23;27;25" dur="4s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.05;0.95;1" dur="4s" repeatCount="indefinite"/>
     </circle>
     <!-- Core ember -->
     <circle r="3" fill="url(#emberGlow)">
       <animate attributeName="cx" values="0;800" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
-      <animate attributeName="cy" values="25;25" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="25;23;27;23;27;25" dur="4s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.95;1" dur="4s" repeatCount="indefinite"/>
     </circle>
     <!-- White-hot center -->
     <circle r="1.5" fill="#ffffff">
       <animate attributeName="cx" values="0;800" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
-      <animate attributeName="cy" values="25;25" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="25;23;27;23;27;25" dur="4s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.95;1" dur="4s" repeatCount="indefinite"/>
     </circle>
   </g>
 
-  <!-- Second traveling ember (reverse direction, offset timing) -->
+  <!-- Second traveling ember (reverse direction, wave motion, offset timing) -->
   <g filter="url(#emberFilter)" opacity="0.6">
     <circle r="3" fill="#00f0ff" opacity="0.4">
       <animate attributeName="cx" values="800;0" dur="5.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
-      <animate attributeName="cy" values="28;28" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="28;30;26;30;26;28" dur="5.5s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.4;0.4;0" keyTimes="0;0.05;0.95;1" dur="5.5s" repeatCount="indefinite"/>
     </circle>
     <circle r="1" fill="#ffffff">
       <animate attributeName="cx" values="800;0" dur="5.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
-      <animate attributeName="cy" values="28;28" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="28;30;26;30;26;28" dur="5.5s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.8;0.8;0" keyTimes="0;0.05;0.95;1" dur="5.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Third traveling ember (smaller, faster, different timing) -->
+  <g filter="url(#emberFilter)" opacity="0.35">
+    <circle r="2" fill="#ffd700">
+      <animate attributeName="cx" values="0;800" dur="3s" begin="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
+      <animate attributeName="cy" values="25;22;28;25" dur="3s" begin="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.08;0.92;1" dur="3s" begin="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="0.8" fill="#ffffff">
+      <animate attributeName="cx" values="0;800" dur="3s" begin="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
+      <animate attributeName="cy" values="25;22;28;25" dur="3s" begin="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.08;0.92;1" dur="3s" begin="2s" repeatCount="indefinite"/>
     </circle>
   </g>
 
   <!-- Edge fade overlays -->
   <rect x="0" y="0" width="60" height="50" fill="url(#edgeFadeL)"/>
-  <defs>
-    <linearGradient id="edgeFadeL" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0a0a0f"/>
-      <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="edgeFadeR" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0a0a0f" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#0a0a0f"/>
-    </linearGradient>
-  </defs>
   <rect x="740" y="0" width="60" height="50" fill="url(#edgeFadeR)"/>
 </svg>

@@ -1,12 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320">
   <!--
-    Ne Zha (哪吒魔童降世) Cyberpunk Typewriter Header
+    Ne Zha (哪吒魔童降世) Cyberpunk Typewriter Header — Enhanced v2
     Pure SMIL animation — no JavaScript, GitHub README compatible
     Cycle: ~25s (5 titles × 4.6s each + 2s loop gap)
+
+    Enhancements over v1:
+    • Animated CRT scan line sweeping vertically
+    • Subtle circuit-board grid background
+    • Shimmer light sweep across name text
+    • feTurbulence-driven organic ember drift
+    • Traveling pulse dots on cyan electric accents
+    • Breathing scale on lotus motif
+    • Improved cursor with per-title bounce
+    • More embers with varied sizes and turbulence
   -->
 
-  <!-- ===== DEFS: Filters, Gradients, ClipPaths ===== -->
+  <!-- ===== DEFS: Filters, Gradients, Patterns, ClipPaths ===== -->
   <defs>
     <!-- Fire neon glow (strong) -->
     <filter id="fireGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -43,6 +53,14 @@
       </feMerge>
     </filter>
 
+    <!-- Organic turbulence for ember drift -->
+    <filter id="turbulenceDrift" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="5" result="noise">
+        <animate attributeName="seed" values="5;50;5" dur="20s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
     <!-- Name gradient: crimson → orange → gold -->
     <linearGradient id="fireGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#cc0000"/>
@@ -61,6 +79,17 @@
       <stop offset="100%">
         <animate attributeName="stop-color" values="#ffd700;#cc0000;#ff6600;#cc0000;#ffd700" dur="4s" repeatCount="indefinite"/>
       </stop>
+    </linearGradient>
+
+    <!-- Shimmer sweep gradient for name -->
+    <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      <animate attributeName="x1" values="-100%;200%" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;300%" dur="4s" repeatCount="indefinite"/>
     </linearGradient>
 
     <!-- Title text gradient (golden/orange) -->
@@ -91,6 +120,17 @@
       <stop offset="0%" stop-color="#1a0a0a"/>
       <stop offset="100%" stop-color="#0a0a0f"/>
     </radialGradient>
+
+    <!-- Circuit board grid pattern -->
+    <pattern id="circuitGrid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="40" y2="0" stroke="#ff6600" stroke-width="0.15" opacity="0.08"/>
+      <line x1="0" y1="0" x2="0" y2="40" stroke="#ff6600" stroke-width="0.15" opacity="0.08"/>
+      <circle cx="0" cy="0" r="0.8" fill="#ff6600" opacity="0.06"/>
+      <circle cx="40" cy="0" r="0.8" fill="#ff6600" opacity="0.06"/>
+      <circle cx="0" cy="40" r="0.8" fill="#ff6600" opacity="0.06"/>
+      <circle cx="40" cy="40" r="0.8" fill="#ff6600" opacity="0.06"/>
+      <circle cx="20" cy="20" r="0.5" fill="#ff6600" opacity="0.04"/>
+    </pattern>
 
     <!-- ===== ClipPaths for typewriter effect ===== -->
     <!-- Title 1: 高性能系统架构师 (7 CJK chars, ~182px) -->
@@ -137,33 +177,89 @@
   <!-- ===== BACKGROUND ===== -->
   <rect width="900" height="320" fill="url(#bgVignette)"/>
 
-  <!-- Subtle fire particles (floating embers) -->
-  <g opacity="0.35">
-    <circle cx="120" cy="280" r="1.5" fill="#ff6600">
+  <!-- Circuit board grid overlay -->
+  <rect width="900" height="320" fill="url(#circuitGrid)" opacity="0.5">
+    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="8s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- ===== CRT SCAN LINE ===== -->
+  <rect x="0" y="-4" width="900" height="4" fill="#ff6600" opacity="0.04">
+    <animate attributeName="y" values="-4;324" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.02;0.06;0.02" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Secondary scan line (thinner, faster) -->
+  <rect x="0" y="-2" width="900" height="2" fill="#ffd700" opacity="0.02">
+    <animate attributeName="y" values="-2;322" dur="4.5s" begin="2s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- ===== FIRE PARTICLES (with turbulence for organic drift) ===== -->
+  <g opacity="0.4" filter="url(#turbulenceDrift)">
+    <circle cx="120" cy="280" r="1.8" fill="#ff6600">
       <animate attributeName="cy" values="280;40" dur="7s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.8;0" dur="7s" repeatCount="indefinite"/>
       <animate attributeName="cx" values="120;135" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.8;0.6;0" dur="7s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="780" cy="300" r="1" fill="#ffd700">
+    <circle cx="780" cy="300" r="1.2" fill="#ffd700">
       <animate attributeName="cy" values="300;60" dur="9s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.6;0" dur="9s" repeatCount="indefinite"/>
       <animate attributeName="cx" values="780;770" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.2;0.4;0" dur="9s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="350" cy="310" r="1.2" fill="#cc0000">
+    <circle cx="350" cy="310" r="1.5" fill="#cc0000">
       <animate attributeName="cy" values="310;50" dur="8s" begin="2s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.7;0" dur="8s" begin="2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;0.5;0" dur="8s" begin="2s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="550" cy="290" r="0.8" fill="#ff6600">
+    <circle cx="550" cy="290" r="1" fill="#ff6600">
       <animate attributeName="cy" values="290;30" dur="10s" begin="4s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.5;0" dur="10s" begin="4s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1;0.3;0" dur="10s" begin="4s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="680" cy="305" r="1.3" fill="#ffd700">
+    <circle cx="680" cy="305" r="1.6" fill="#ffd700">
       <animate attributeName="cy" values="305;45" dur="8.5s" begin="1s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.6;0" dur="8.5s" begin="1s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.6;0.5;0" dur="8.5s" begin="1s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="200" cy="295" r="0.9" fill="#cc0000">
+    <circle cx="200" cy="295" r="1.1" fill="#cc0000">
       <animate attributeName="cy" values="295;35" dur="11s" begin="3s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0.5;0" dur="11s" begin="3s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.1;0.3;0" dur="11s" begin="3s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Extra embers for density -->
+    <circle cx="450" cy="300" r="1.3" fill="#ff6600">
+      <animate attributeName="cy" values="300;20" dur="9.5s" begin="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.7;0" dur="9.5s" begin="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="450;460" dur="9.5s" begin="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.3;0.4;0" dur="9.5s" begin="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="80" cy="270" r="0.9" fill="#ffd700">
+      <animate attributeName="cy" values="270;50" dur="12s" begin="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.5;0" dur="12s" begin="5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="0.9;0.2;0" dur="12s" begin="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="820" cy="285" r="1.4" fill="#cc0000">
+      <animate attributeName="cy" values="285;40" dur="8s" begin="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.6;0" dur="8s" begin="6s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="820;810" dur="8s" begin="6s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.4;0.4;0" dur="8s" begin="6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="300" cy="315" r="0.7" fill="#ffd700">
+      <animate attributeName="cy" values="315;55" dur="13s" begin="7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.4;0" dur="13s" begin="7s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="0.7;0.2;0" dur="13s" begin="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="600" cy="308" r="1.1" fill="#ff6600">
+      <animate attributeName="cy" values="308;30" dur="10.5s" begin="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.55;0" dur="10.5s" begin="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="600;612" dur="10.5s" begin="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.1;0.3;0" dur="10.5s" begin="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="160" cy="300" r="1.7" fill="#cc0000">
+      <animate attributeName="cy" values="300;25" dur="9s" begin="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.65;0" dur="9s" begin="8s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="160;172" dur="9s" begin="8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.7;0.5;0" dur="9s" begin="8s" repeatCount="indefinite"/>
     </circle>
   </g>
 
@@ -176,9 +272,11 @@
       fill="none" stroke="#ff6600" stroke-width="1.2" stroke-linecap="round"/>
     <circle cx="40" cy="8" r="2.5" fill="#ffd700" opacity="0.7">
       <animate attributeName="opacity" values="0.4;0.9;0.4" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="2;3;2" dur="3s" repeatCount="indefinite"/>
     </circle>
     <circle cx="68" cy="18" r="2" fill="#ffd700" opacity="0.5">
       <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2.5s" begin="0.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="2.5s" begin="0.5s" repeatCount="indefinite"/>
     </circle>
   </g>
 
@@ -190,6 +288,7 @@
       fill="none" stroke="#ff6600" stroke-width="1.2" stroke-linecap="round"/>
     <circle cx="40" cy="8" r="2.5" fill="#ffd700" opacity="0.7">
       <animate attributeName="opacity" values="0.4;0.9;0.4" dur="3s" begin="1s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="2;3;2" dur="3s" begin="1s" repeatCount="indefinite"/>
     </circle>
   </g>
 
@@ -209,8 +308,12 @@
       fill="none" stroke="#ff6600" stroke-width="1" stroke-linecap="round"/>
   </g>
 
-  <!-- ===== LOTUS / FLAME DECORATIVE MOTIF ===== -->
-  <g transform="translate(450,258)" opacity="0.75">
+  <!-- ===== LOTUS / FLAME DECORATIVE MOTIF (with breathing) ===== -->
+  <g transform="translate(450,258)">
+    <!-- Breathing animation on entire lotus group -->
+    <animateTransform attributeName="transform" type="scale"
+      values="1 1;1.06 1.06;1 1" dur="3s" repeatCount="indefinite" additive="sum"/>
+
     <!-- Central flame petal -->
     <path d="M0,-38 Q6,-22 4,-10 Q2,0 0,4 Q-2,0 -4,-10 Q-6,-22 0,-38Z"
       fill="url(#lotusGrad)" filter="url(#fireGlowSoft)">
@@ -265,16 +368,29 @@
     </circle>
   </g>
 
-  <!-- ===== DIVIDER LINE ===== -->
+  <!-- ===== DIVIDER LINE (with traveling pulse) ===== -->
   <line x1="180" y1="228" x2="720" y2="228" stroke="url(#dividerGrad)" stroke-width="1" opacity="0.5"/>
   <line x1="250" y1="230" x2="650" y2="230" stroke="url(#dividerGrad)" stroke-width="0.5" opacity="0.25"/>
+  <!-- Traveling pulse dot along divider -->
+  <circle cy="228" r="3" fill="#ffd700" opacity="0" filter="url(#fireGlowSoft)">
+    <animate attributeName="cx" values="180;720" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
+    <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.1;0.9;1" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="2;3;2" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Reverse pulse dot -->
+  <circle cy="228" r="2" fill="#00f0ff" opacity="0" filter="url(#cyanGlow)">
+    <animate attributeName="cx" values="720;180" dur="4s" begin="1.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
+    <animate attributeName="opacity" values="0;0.4;0.4;0" keyTimes="0;0.1;0.9;1" dur="4s" begin="1.5s" repeatCount="indefinite"/>
+  </circle>
   <!-- Cyan accent marks on divider -->
   <g filter="url(#cyanGlow)" opacity="0.4">
     <circle cx="180" cy="228" r="2" fill="#00f0ff">
       <animate attributeName="opacity" values="0.2;0.6;0.2" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="2s" repeatCount="indefinite"/>
     </circle>
     <circle cx="720" cy="228" r="2" fill="#00f0ff">
       <animate attributeName="opacity" values="0.2;0.6;0.2" dur="2s" begin="1s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="2s" begin="1s" repeatCount="indefinite"/>
     </circle>
   </g>
 
@@ -291,6 +407,13 @@
     font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif"
     font-size="72" font-weight="900"
     fill="url(#fireGradAnim)">
+    钟智强
+  </text>
+  <!-- Shimmer sweep overlay -->
+  <text x="450" y="108" text-anchor="middle"
+    font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif"
+    font-size="72" font-weight="900"
+    fill="url(#shimmerGrad)">
     钟智强
   </text>
 
@@ -358,63 +481,88 @@
       filter="url(#fireGlowSoft)">全栈开发者</text>
   </g>
 
-  <!-- ===== BLINKING CURSORS ===== -->
+  <!-- ===== BLINKING CURSORS (with bounce) ===== -->
   <!-- Cursor 1: travels 208px (x: 300 → 508) -->
-  <rect y="170" width="3" height="28" rx="1.5" fill="#ffd700" filter="url(#fireGlow)">
-    <animate attributeName="x"
-      values="300;508;508;300;300" keyTimes="0;0.176;0.352;0.528;1"
-      keySplines="0.1 0 0.9 1;0;0;0" calcMode="spline"
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;0 -3;0 0;0 -3;0 0;0 0" keyTimes="0;0.044;0.088;0.132;0.176;1"
       dur="25s" repeatCount="indefinite"/>
-    <animate attributeName="opacity"
-      values="1;0;1;0;1;0;0" keyTimes="0;0.044;0.088;0.132;0.176;0.528;1"
-      dur="25s" repeatCount="indefinite"/>
-  </rect>
+    <rect y="170" width="3" height="28" rx="1.5" fill="#ffd700" filter="url(#fireGlow)">
+      <animate attributeName="x"
+        values="300;508;508;300;300" keyTimes="0;0.176;0.352;0.528;1"
+        keySplines="0.1 0 0.9 1;0;0;0" calcMode="spline"
+        dur="25s" repeatCount="indefinite"/>
+      <animate attributeName="opacity"
+        values="1;0;1;0;1;0;0" keyTimes="0;0.044;0.088;0.132;0.176;0.528;1"
+        dur="25s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <!-- Cursor 2: travels 208px (x: 300 → 508) -->
-  <rect y="170" width="3" height="28" rx="1.5" fill="#ffd700" filter="url(#fireGlow)">
-    <animate attributeName="x"
-      values="300;300;508;508;300;300" keyTimes="0;0.184;0.36;0.536;0.712;1"
-      keySplines="0;0.1 0 0.9 1;0;0;0" calcMode="spline"
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;0 0;0 -3;0 0;0 -3;0 0;0 0" keyTimes="0;0.184;0.228;0.272;0.316;0.36;1"
       dur="25s" repeatCount="indefinite"/>
-    <animate attributeName="opacity"
-      values="0;1;0;1;0;1;0;0" keyTimes="0;0.184;0.228;0.272;0.316;0.36;0.712;1"
-      dur="25s" repeatCount="indefinite"/>
-  </rect>
+    <rect y="170" width="3" height="28" rx="1.5" fill="#ffd700" filter="url(#fireGlow)">
+      <animate attributeName="x"
+        values="300;300;508;508;300;300" keyTimes="0;0.184;0.36;0.536;0.712;1"
+        keySplines="0;0.1 0 0.9 1;0;0;0" calcMode="spline"
+        dur="25s" repeatCount="indefinite"/>
+      <animate attributeName="opacity"
+        values="0;1;0;1;0;1;0;0" keyTimes="0;0.184;0.228;0.272;0.316;0.36;0.712;1"
+        dur="25s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <!-- Cursor 3: travels 182px (x: 300 → 482) -->
-  <rect y="170" width="3" height="28" rx="1.5" fill="#ffd700" filter="url(#fireGlow)">
-    <animate attributeName="x"
-      values="300;300;482;482;300;300" keyTimes="0;0.368;0.544;0.72;0.896;1"
-      keySplines="0;0.1 0 0.9 1;0;0;0" calcMode="spline"
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;0 0;0 -3;0 0;0 -3;0 0;0 0" keyTimes="0;0.368;0.412;0.456;0.5;0.544;1"
       dur="25s" repeatCount="indefinite"/>
-    <animate attributeName="opacity"
-      values="0;1;0;1;0;1;0;0" keyTimes="0;0.368;0.412;0.456;0.5;0.544;0.896;1"
-      dur="25s" repeatCount="indefinite"/>
-  </rect>
+    <rect y="170" width="3" height="28" rx="1.5" fill="#ffd700" filter="url(#fireGlow)">
+      <animate attributeName="x"
+        values="300;300;482;482;300;300" keyTimes="0;0.368;0.544;0.72;0.896;1"
+        keySplines="0;0.1 0 0.9 1;0;0;0" calcMode="spline"
+        dur="25s" repeatCount="indefinite"/>
+      <animate attributeName="opacity"
+        values="0;1;0;1;0;1;0;0" keyTimes="0;0.368;0.412;0.456;0.5;0.544;0.896;1"
+        dur="25s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <!-- Cursor 4: travels 130px (x: 300 → 430) -->
-  <rect y="170" width="3" height="28" rx="1.5" fill="#ffd700" filter="url(#fireGlow)">
-    <animate attributeName="x"
-      values="300;300;430;430;300;300" keyTimes="0;0.552;0.728;0.904;0.96;1"
-      keySplines="0;0.1 0 0.9 1;0;0;0" calcMode="spline"
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;0 0;0 -3;0 0;0 -3;0 0;0 0" keyTimes="0;0.552;0.596;0.64;0.684;0.728;1"
       dur="25s" repeatCount="indefinite"/>
-    <animate attributeName="opacity"
-      values="0;1;0;1;0;1;0;0" keyTimes="0;0.552;0.596;0.64;0.684;0.728;0.96;1"
-      dur="25s" repeatCount="indefinite"/>
-  </rect>
+    <rect y="170" width="3" height="28" rx="1.5" fill="#ffd700" filter="url(#fireGlow)">
+      <animate attributeName="x"
+        values="300;300;430;430;300;300" keyTimes="0;0.552;0.728;0.904;0.96;1"
+        keySplines="0;0.1 0 0.9 1;0;0;0" calcMode="spline"
+        dur="25s" repeatCount="indefinite"/>
+      <animate attributeName="opacity"
+        values="0;1;0;1;0;1;0;0" keyTimes="0;0.552;0.596;0.64;0.684;0.728;0.96;1"
+        dur="25s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <!-- Cursor 5: travels 156px (x: 300 → 456) -->
-  <rect y="170" width="3" height="28" rx="1.5" fill="#ffd700" filter="url(#fireGlow)">
-    <animate attributeName="x"
-      values="300;300;456;456;300" keyTimes="0;0.736;0.912;0.968;1"
-      keySplines="0;0.1 0 0.9 1;0;0;0" calcMode="spline"
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;0 0;0 -3;0 0;0 -3;0 0" keyTimes="0;0.736;0.78;0.824;0.868;0.912;1"
       dur="25s" repeatCount="indefinite"/>
-    <animate attributeName="opacity"
-      values="0;1;0;1;0;1;0" keyTimes="0;0.736;0.78;0.824;0.868;0.912;1"
-      dur="25s" repeatCount="indefinite"/>
-  </rect>
+    <rect y="170" width="3" height="28" rx="1.5" fill="#ffd700" filter="url(#fireGlow)">
+      <animate attributeName="x"
+        values="300;300;456;456;300" keyTimes="0;0.736;0.912;0.968;1"
+        keySplines="0;0.1 0 0.9 1;0;0" calcMode="spline"
+        dur="25s" repeatCount="indefinite"/>
+      <animate attributeName="opacity"
+        values="0;1;0;1;0;1;0" keyTimes="0;0.736;0.78;0.824;0.868;0.912;1"
+        dur="25s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
-  <!-- ===== CYAN ELECTRIC ACCENTS (side lines) ===== -->
+  <!-- ===== CYAN ELECTRIC ACCENTS (with traveling pulse dots) ===== -->
   <g filter="url(#cyanGlow)" opacity="0.3">
     <!-- Left accent lines -->
     <line x1="40" y1="80" x2="40" y2="240" stroke="#00f0ff" stroke-width="0.5"/>
@@ -425,24 +573,47 @@
     <!-- Pulsing nodes -->
     <circle cx="40" cy="80" r="2" fill="#00f0ff">
       <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="3s" repeatCount="indefinite"/>
     </circle>
     <circle cx="40" cy="240" r="2" fill="#00f0ff">
       <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="3s" begin="1.5s" repeatCount="indefinite"/>
     </circle>
     <circle cx="860" cy="80" r="2" fill="#00f0ff">
       <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" begin="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="3s" begin="0.8s" repeatCount="indefinite"/>
     </circle>
     <circle cx="860" cy="240" r="2" fill="#00f0ff">
       <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" begin="2.2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;2.5;1.5" dur="3s" begin="2.2s" repeatCount="indefinite"/>
     </circle>
   </g>
 
-  <!-- ===== DECORATIVE HEX/TECH PATTERN (subtle) ===== -->
+  <!-- Traveling pulse dots on left electric line -->
+  <circle cx="40" r="1.5" fill="#00f0ff" opacity="0" filter="url(#cyanGlow)">
+    <animate attributeName="cy" values="80;240" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
+    <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.9;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Traveling pulse dots on right electric line -->
+  <circle cx="860" r="1.5" fill="#00f0ff" opacity="0" filter="url(#cyanGlow)">
+    <animate attributeName="cy" values="240;80" dur="2.5s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1" keyTimes="0;1"/>
+    <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.9;1" dur="2.5s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ===== DECORATIVE HEX/TECH PATTERN (subtle, with pulse) ===== -->
   <g opacity="0.08" fill="none" stroke="#ff6600" stroke-width="0.5">
-    <polygon points="100,160 110,154 120,160 120,172 110,178 100,172"/>
-    <polygon points="780,160 790,154 800,160 800,172 790,178 780,172"/>
-    <polygon points="110,178 120,172 130,178 130,190 120,196 110,190"/>
-    <polygon points="770,178 780,172 790,178 790,190 780,196 770,190"/>
+    <polygon points="100,160 110,154 120,160 120,172 110,178 100,172">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="4s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="780,160 790,154 800,160 800,172 790,178 780,172">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="4s" begin="2s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="110,178 120,172 130,178 130,190 120,196 110,190">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="5s" begin="1s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="770,178 780,172 790,178 790,190 780,196 770,190">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="5s" begin="3s" repeatCount="indefinite"/>
+    </polygon>
   </g>
 
   <!-- ===== BOTTOM TAGLINE ===== -->
@@ -450,6 +621,7 @@
     font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif"
     font-size="10" fill="#cc0000" opacity="0.35" letter-spacing="8">
     不 认 命 就 是 我 的 命
+    <animate attributeName="opacity" values="0.25;0.45;0.25" dur="5s" repeatCount="indefinite"/>
   </text>
 
 </svg>
