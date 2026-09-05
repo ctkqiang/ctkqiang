@@ -3,24 +3,25 @@
      "不认命，就是我的命"
 ═══════════════════════════════════════════════════════════════ -->
 
+<!-- ═══════ Fluid Intro ═══════
+     两张全宽图片纵向拼接，随屏幕宽度任意伸缩：
+     1. 哪吒 banner（艺术主视觉）
+     2. 矢量 hero（姓名 / 角色 / 亮点 + 集成火线分隔）
+═══════════════════════════════════ -->
+
 <div align="center">
 
 <!-- Hero Banner -->
 <img src="assets/nezha-banner.png" alt="banner" width="100%" />
 
-<!-- Name Header -->
-<img src="assets/header.svg" alt="钟智强" width="800" />
-
-<!-- Fire Divider -->
-<img src="assets/cyber-divider.svg" alt="── ✦ ──" width="800" />
+<!-- Fluid Vector Hero -->
+<img src="assets/hero.svg" alt="钟智强 — 高性能系统架构师 · 网络安全研究员 · 开源贡献者" width="100%" />
 
 </div>
 
 ## 🔥 关于我
 
-<table>
-<tr>
-<td width="68%">
+<div align="center">
 
 拥有 **11 年**一线研发经验，长期专注于 **高性能后端系统**、**网络安全攻防** 以及 **前沿工程交叉领域**。
 
@@ -30,9 +31,6 @@
 > 从支撑海量并发的信令服务，到数据库内核的未授权盲注漏洞，
 > 再到将脑电信号实时转换为无人机飞控指令。
 
-</td>
-<td width="32%" align="center">
-
 <a href="https://github.com/ctkqiang">
   <img src="https://my-stats-43gk.vercel.app/api?username=ctkqiang&show_icons=true&theme=dracula&hide=contribs&show=discussions_answered&rank_icon=github&include_all_commits=true&card_width=200&locale=cn" alt="GitHub Stats" />
 </a>
@@ -41,9 +39,7 @@
   <img src="https://my-stats-43gk.vercel.app/api/top-langs/?username=ctkqiang&hide=html,javascript,scss,m4,emacs%20lisp,python,css,tex,makefile&langs_count=8&layout=compact&theme=dracula&card_width=300&locale=cn" alt="Top Languages" />
 </a>
 
-</td>
-</tr>
-</table>
+</div>
 
 ## 🎯 核心方向
 
