@@ -1,21 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  钟智强 · Fluid Intro Hero — full-width, vector, renders identically everywhere
-  哪吒魔童 × 赛博朋克 · 不认命，就是我的命
-  (static on purpose: GitHub rasterizes SVG statically)
+  钟智强 · Fluid Intro Hero v2 — 乾坤圈 (QianKunQuan golden ring) + 赛博朋克
+  全宽矢量图，任意屏幕宽度下清晰渲染 · 静态设计（GitHub 静态栅格化）
 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="钟智强 — 高性能系统架构师 · 网络安全研究员 · 开源贡献者">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="钟智强 — 高性能系统架构师 · 网络安全研究员 · 开源贡献者">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0e0e16"/>
-      <stop offset="1" stop-color="#0a0a0f"/>
+      <stop offset="0" stop-color="#10101a"/>
+      <stop offset="1" stop-color="#09090d"/>
     </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#cc0000" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#cc0000" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#cc0000" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="fire" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#cc0000"/>
       <stop offset="30%" stop-color="#ff6600"/>
       <stop offset="55%" stop-color="#ffd700"/>
       <stop offset="80%" stop-color="#ff6600"/>
       <stop offset="100%" stop-color="#cc0000"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8860b"/>
+      <stop offset="30%" stop-color="#ffd700"/>
+      <stop offset="50%" stop-color="#fff2b0"/>
+      <stop offset="70%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#b8860b"/>
     </linearGradient>
     <linearGradient id="fireLine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ff6600" stop-opacity="0"/>
@@ -30,68 +41,104 @@
       <stop offset="100%" stop-color="#0088cc"/>
     </linearGradient>
     <filter id="fireGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ringGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
       <feMerge>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
     <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-      <path d="M60 0 L0 0 0 60" fill="none" stroke="#00f0ff" stroke-width="0.6" opacity="0.05"/>
+      <path d="M60 0 L0 0 0 60" fill="none" stroke="#00f0ff" stroke-width="0.6" opacity="0.045"/>
     </pattern>
+    <pattern id="scanlines" width="1200" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1200" height="1" fill="#000000" opacity="0.10"/>
+    </pattern>
+    <g id="notch">
+      <rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" fill="#ffd700"/>
+    </g>
   </defs>
 
   <!-- Background -->
-  <rect width="1200" height="440" fill="url(#bg)"/>
-  <rect width="1200" height="440" fill="url(#grid)"/>
+  <rect width="1200" height="480" fill="url(#bg)"/>
+  <rect width="1200" height="480" fill="url(#vignette)"/>
+  <rect width="1200" height="480" fill="url(#grid)"/>
 
   <!-- Cyan hairlines -->
   <rect x="0" y="0" width="1200" height="2" fill="url(#cyan)" opacity="0.45"/>
-  <rect x="0" y="438" width="1200" height="2" fill="url(#cyan)" opacity="0.3"/>
+  <rect x="0" y="478" width="1200" height="2" fill="url(#cyan)" opacity="0.3"/>
 
-  <!-- Corner accents -->
-  <g fill="none" stroke="#ff6600" stroke-width="2" opacity="0.8">
-    <path d="M14 24 L14 14 L24 14"/>
-    <path d="M1186 24 L1186 14 L1176 14"/>
-    <path d="M14 416 L14 426 L24 426"/>
-    <path d="M1186 416 L1186 426 L1176 426"/>
+  <!-- Corner brackets -->
+  <g fill="none" stroke="#ff6600" stroke-width="2" opacity="0.85">
+    <path d="M16 26 L16 16 L26 16"/>
+    <path d="M1184 26 L1184 16 L1174 16"/>
+    <path d="M16 454 L16 464 L26 464"/>
+    <path d="M1184 454 L1184 464 L1174 464"/>
   </g>
 
-  <!-- Static embers -->
+  <!-- Embers -->
   <g>
-    <circle cx="150" cy="120" r="3" fill="#ff6600" opacity="0.35"/>
-    <circle cx="1050" cy="140" r="4" fill="#ffd700" opacity="0.25"/>
-    <circle cx="210" cy="330" r="2.5" fill="#ff6600" opacity="0.3"/>
-    <circle cx="990" cy="320" r="3" fill="#cc0000" opacity="0.3"/>
-    <circle cx="80" cy="290" r="2" fill="#ffd700" opacity="0.3"/>
-    <circle cx="1120" cy="250" r="2.5" fill="#ff6600" opacity="0.25"/>
+    <circle cx="140" cy="110" r="3" fill="#ff6600" opacity="0.4"/>
+    <circle cx="1060" cy="130" r="4" fill="#ffd700" opacity="0.3"/>
+    <circle cx="200" cy="380" r="2.5" fill="#ff6600" opacity="0.35"/>
+    <circle cx="1000" cy="370" r="3" fill="#cc0000" opacity="0.35"/>
+    <circle cx="80" cy="320" r="2" fill="#ffd700" opacity="0.35"/>
+    <circle cx="1120" cy="280" r="2.5" fill="#ff6600" opacity="0.3"/>
+    <circle cx="300" cy="70" r="2" fill="#00f0ff" opacity="0.25"/>
+    <circle cx="900" cy="90" r="2" fill="#00f0ff" opacity="0.25"/>
   </g>
 
-  <!-- Name -->
-  <text x="600" y="185" text-anchor="middle"
+  <!-- 乾坤圈 golden ring -->
+  <g filter="url(#ringGlow)">
+    <circle cx="600" cy="205" r="158" fill="none" stroke="url(#gold)" stroke-width="10"/>
+    <circle cx="600" cy="205" r="147" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.5"/>
+  </g>
+  <!-- Ring serrations (8 notches) -->
+  <g fill="#ffd700">
+    <use href="#notch" x="600" y="47"/>
+    <use href="#notch" transform="rotate(45 600 205) translate(600 47)"/>
+    <use href="#notch" transform="rotate(90 600 205) translate(600 47)"/>
+    <use href="#notch" transform="rotate(135 600 205) translate(600 47)"/>
+    <use href="#notch" transform="rotate(180 600 205) translate(600 47)"/>
+    <use href="#notch" transform="rotate(225 600 205) translate(600 47)"/>
+    <use href="#notch" transform="rotate(270 600 205) translate(600 47)"/>
+    <use href="#notch" transform="rotate(315 600 205) translate(600 47)"/>
+  </g>
+
+  <!-- Name over the ring -->
+  <text x="600" y="222" text-anchor="middle"
         font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif"
-        font-size="96" font-weight="900" fill="url(#fire)" filter="url(#fireGlow)">钟智强</text>
+        font-size="84" font-weight="900" fill="url(#fire)" filter="url(#fireGlow)">钟智强</text>
 
   <!-- Subtitle -->
-  <text x="600" y="232" text-anchor="middle"
+  <text x="600" y="268" text-anchor="middle"
         font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif"
-        font-size="17" fill="#ff6600" opacity="0.9">魔 童 降 世</text>
+        font-size="17" fill="#ff6600" opacity="0.95">魔 童 降 世</text>
 
   <!-- Role line -->
-  <text x="600" y="285" text-anchor="middle"
+  <text x="600" y="320" text-anchor="middle"
         font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif"
         font-size="28" font-weight="600" fill="#e8e8f0">高性能系统架构师 · 网络安全研究员 · 开源贡献者</text>
 
   <!-- Highlights -->
-  <text x="600" y="330" text-anchor="middle"
+  <text x="600" y="364" text-anchor="middle"
         font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif"
         font-size="17" fill="#8b91a5">11 年研发经验　·　2× CVE / 2× CNVD　·　开源安全工具链</text>
 
   <!-- Integrated fire divider -->
-  <rect x="260" y="398" width="680" height="2.5" rx="1.25" fill="url(#fireLine)"/>
+  <rect x="260" y="424" width="680" height="2.5" rx="1.25" fill="url(#fireLine)"/>
   <g>
-    <path d="M600 384 L609 398 L600 412 L591 398 Z" fill="#ffd700" filter="url(#fireGlow)"/>
-    <circle cx="540" cy="399" r="3" fill="#ff6600"/>
-    <circle cx="660" cy="399" r="3" fill="#ff6600"/>
+    <path d="M600 410 L609 424 L600 438 L591 424 Z" fill="#ffd700" filter="url(#ringGlow)"/>
+    <circle cx="540" cy="425" r="3" fill="#ff6600"/>
+    <circle cx="660" cy="425" r="3" fill="#ff6600"/>
   </g>
+
+  <!-- Scanlines overlay -->
+  <rect width="1200" height="480" fill="url(#scanlines)"/>
 </svg>

@@ -3,18 +3,10 @@
      "不认命，就是我的命"
 ═══════════════════════════════════════════════════════════════ -->
 
-<!-- ═══════ Fluid Intro ═══════
-     两张全宽图片纵向拼接，随屏幕宽度任意伸缩：
-     1. 哪吒 banner（艺术主视觉）
-     2. 矢量 hero（姓名 / 角色 / 亮点 + 集成火线分隔）
-═══════════════════════════════════ -->
+<!-- ═══════ Fluid Intro — 全宽矢量 Hero（乾坤圈 + 火焰字），随屏幕任意伸缩 ═══════ -->
 
 <div align="center">
 
-<!-- Hero Banner -->
-<img src="assets/nezha-banner.png" alt="banner" width="100%" />
-
-<!-- Fluid Vector Hero -->
 <img src="assets/hero.svg" alt="钟智强 — 高性能系统架构师 · 网络安全研究员 · 开源贡献者" width="100%" />
 
 </div>
@@ -32,11 +24,11 @@
 > 再到将脑电信号实时转换为无人机飞控指令。
 
 <a href="https://github.com/ctkqiang">
-  <img src="https://my-stats-43gk.vercel.app/api?username=ctkqiang&show_icons=true&theme=dracula&hide=contribs&show=discussions_answered&rank_icon=github&include_all_commits=true&card_width=200&locale=cn" alt="GitHub Stats" />
+  <img src="https://my-stats-43gk.vercel.app/api?username=ctkqiang&show_icons=true&hide=contribs&show=discussions_answered&rank_icon=github&include_all_commits=true&card_width=200&locale=cn&bg_color=0a0a0f&title_color=ff6600&text_color=d0d0d8&icon_color=ffd700&ring_color=cc0000&border_color=2a0f0f" alt="GitHub Stats" />
 </a>
 
 <a href="https://github.com/ctkqiang">
-  <img src="https://my-stats-43gk.vercel.app/api/top-langs/?username=ctkqiang&hide=html,javascript,scss,m4,emacs%20lisp,python,css,tex,makefile&langs_count=8&layout=compact&theme=dracula&card_width=300&locale=cn" alt="Top Languages" />
+  <img src="https://my-stats-43gk.vercel.app/api/top-langs/?username=ctkqiang&hide=html,javascript,scss,m4,emacs%20lisp,python,css,tex,makefile&langs_count=8&layout=compact&card_width=300&locale=cn&bg_color=0a0a0f&title_color=ff6600&text_color=d0d0d8&icon_color=ffd700&border_color=2a0f0f" alt="Top Languages" />
 </a>
 
 </div>
