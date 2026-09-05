@@ -8,33 +8,30 @@
 <!-- Hero Banner -->
 <img src="assets/nezha-banner.png" alt="banner" width="100%" />
 
-<!-- Animated Typewriter Header (SVG) -->
-<img src="assets/typewriter-header.svg" alt="钟智强 — 打字机动画" width="900" />
+<!-- Name Header -->
+<img src="assets/header.svg" alt="钟智强" width="800" />
 
 <!-- Fire Divider -->
-<img src="assets/cyber-divider.svg" alt="─── ✦ ───" width="800" />
+<img src="assets/cyber-divider.svg" alt="── ✦ ──" width="800" />
 
 </div>
 
----
-
-## <img src="https://img.shields.io/badge/🔥-魔童-desc?style=flat&labelColor=0a0a0f&color=cc0000" /> 关于我
+## 🔥 关于我
 
 <table>
 <tr>
-<td width="70%">
+<td width="68%">
 
 拥有 **11 年**一线研发经验，长期专注于 **高性能后端系统**、**网络安全攻防** 以及 **前沿工程交叉领域**。
 
 我以底层系统视角构建稳定、高效的技术方案，同时持续在开源安全工具与漏洞研究上输出高质量成果。
 
-> *代码不是冰冷的指令序列，而是解决现实问题的精密工具。*
-> *追求对底层机制的极致掌控——*
-> *从支撑海量并发的信令服务，到数据库内核的未授权盲注漏洞，*
-> *再到将脑电信号实时转换为无人机飞控指令。*
+> 追求对底层机制的极致掌控——
+> 从支撑海量并发的信令服务，到数据库内核的未授权盲注漏洞，
+> 再到将脑电信号实时转换为无人机飞控指令。
 
 </td>
-<td width="30%" align="center">
+<td width="32%" align="center">
 
 <a href="https://github.com/ctkqiang">
   <img src="https://my-stats-43gk.vercel.app/api?username=ctkqiang&show_icons=true&theme=dracula&hide=contribs&show=discussions_answered&rank_icon=github&include_all_commits=true&card_width=200&locale=cn" alt="GitHub Stats" />
@@ -48,11 +45,7 @@
 </tr>
 </table>
 
-<div align="center">
-<img src="assets/cyber-divider.svg" alt="─── ✦ ───" width="800" />
-</div>
-
-## <img src="https://img.shields.io/badge/🎯-核心方向-desc?style=flat&labelColor=0a0a0f&color=ff6600" /> 四 大 核 心 方 向
+## 🎯 核心方向
 
 <div align="center">
 <table>
@@ -108,11 +101,7 @@
 </table>
 </div>
 
-<div align="center">
-<img src="assets/cyber-divider.svg" alt="─── ✦ ───" width="800" />
-</div>
-
-## <img src="https://img.shields.io/badge/🛠️-技能图谱-desc?style=flat&labelColor=0a0a0f&color=ffd700" /> 技 能 图 谱
+## 🛠️ 技能图谱
 
 *涵盖编程语言、后端框架、移动与嵌入式、数据库、云原生、AI/数据科学、安全工具及软技能。*
 
@@ -127,11 +116,7 @@
 | **安全工具** | ![Burp Suite](https://img.shields.io/badge/Burp%20Suite-FF6600?style=for-the-badge&logo=burp-suite&logoColor=white) ![Ghidra](https://img.shields.io/badge/Ghidra-FF0000?style=for-the-badge&logo=ghidra&logoColor=white) ![Nmap](https://img.shields.io/badge/Nmap-4682B4?style=for-the-badge&logo=nmap&logoColor=white) ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white) ![Metasploit](https://img.shields.io/badge/Metasploit-2596BE?style=for-the-badge&logo=metasploit&logoColor=white) |
 | **软技能** | 问题拆解 · 技术决策 · 安全思维前置 · 技术写作与翻译 · 跨团队协调 |
 
-<div align="center">
-<img src="assets/cyber-divider.svg" alt="─── ✦ ───" width="800" />
-</div>
-
-## <img src="https://img.shields.io/badge/🚀-精选项目-desc?style=flat&labelColor=0a0a0f&color=cc0000" /> 精 选 项 目 矩 阵
+## 🚀 精选项目
 
 *完整代码仓库及更多硬核工具请访问 [GitHub](https://github.com/ctkqiang) 及 [个人技术站](https://www.ctkqiang.xin)。*
 
@@ -139,35 +124,31 @@
 
 | 项目 | 核心技术与成果 |
 |------|----------------|
-| 🔥 **RedRTC** | 纯 C 语言 WebRTC 信令服务器，手工实现 WebSocket 协议解析，epoll 事件驱动。二进制 <200KB，内存占用 <15MB，单节点可支撑 **10,000+** 并发连接。 |
-| 🔥 **牟牛 (MouNiu)** | Go 语言高性能股票数据采集与指标计算引擎，整合 QuestDB 时序存储，实时流式计算 MACD、布林带、神奇九转等 10+ 技术指标。 |
-| 🔥 **火尖枪 (HuoJianQiang)** 🆕 | Go 语言 HTTP 并发压测与批量漏洞验证工具，Goroutine 工作池动态调节并发度，支持 HTTP/1.1 & HTTP/2，可对 API 施加数千 QPS 压力或批量探测漏洞。 |
+| [**RedRTC**](https://github.com/ctkqiang/RedRTC) | 纯 C 语言 WebRTC 信令服务器，手工实现 WebSocket 协议解析，epoll 事件驱动。二进制 <200KB，内存占用 <15MB，单节点可支撑 **10,000+** 并发连接。 |
+| [**牟牛（MouNiu）**](https://github.com/ctkqiang/MouNiu) | Go 语言高性能股票数据采集与指标计算引擎，整合 QuestDB 时序存储，实时流式计算 MACD、布林带、神奇九转等 10+ 技术指标。 |
+| **火尖枪（HuoJianQiang）** | Go 语言 HTTP 并发压测与批量漏洞验证工具，Goroutine 工作池动态调节并发度，支持 HTTP/1.1 & HTTP/2，可对 API 施加数千 QPS 压力或批量探测漏洞。 |
 
 ### 🔐 安全研究与工具
 
 | 项目 | 核心技术与成果 |
 |------|----------------|
-| 🛡️ **哪吒安全分析器 (NezhaSec)** | Go + BubbleTea TUI 智能渗透测试辅助系统，集成 DeepSeek 大模型 Function Calling，智能调度 nmap、sqlmap、nuclei 等工具完成自动化攻击路径执行。 |
-| 🛡️ **小辣椒 (XiaoLaJiao)** 🆕 | Rust (Tokio) + x86_64 Assembly 高性能安全遥测引擎，通过汇编互操作优化核心校验路径，在零内存安全风险下实现高并发协议解析时延的大幅降低。 |
-| 🛡️ **乾坤圈 (QianKunQuan)** 🆕 | Go 高并发端口扫描器，内嵌 **1000+ CVE** 漏洞指纹库，扫描速度较传统工具提升 30%+，支持一键关联已识别服务与 CVE，输出表格化结果。 |
-| 🛡️ **AnyIntruder** 🆕 | 基于 libpcap 的轻量级旁路网络入侵检测系统，实时解析 HTTP/HTTPS/SSH 及 SYN Flood 扫描，ncurses 终端高亮告警，并通过 Webhook 推送至 Telegram/Slack/Discord。 |
-| 🛡️ **灵取证 (LQZ)** 🆕 | 专业 Android 电子数据取证工具，支持逻辑镜像提取与 SQLite 空闲页数据雕刻恢复，提取通话记录、社交应用数据库，输出符合司法规范的结构化报告。 |
-| 🛡️ **漏洞发现 PoC** | 独立开发 QuestExploit（Go）用以复现 QuestDB 认证绕过漏洞；构建 CVE-2025-66478 (React2Shell) 检测工具集；完成 libwebp 堆溢出 (Pegasus 利用链) 可行性验证。 |
+| [**哪吒安全分析器（NezhaSec）**](https://github.com/ctkqiang/NezhaSec) | Go + BubbleTea TUI 智能渗透测试辅助系统，集成 DeepSeek 大模型 Function Calling，智能调度 nmap、sqlmap、nuclei 等工具完成自动化攻击路径执行。 |
+| [**小辣椒（chilli）**](https://github.com/ctkqiang/chilli) | Rust (Tokio) + x86_64 Assembly 高性能安全遥测引擎，通过汇编互操作优化核心校验路径，在零内存安全风险下实现高并发协议解析时延的大幅降低。 |
+| [**乾坤圈（QianKunQuan）**](https://github.com/ctkqiang/QianKunQuan) | Go 高并发端口扫描器，内嵌 **1000+ CVE** 漏洞指纹库，扫描速度较传统工具提升 30%+，支持一键关联已识别服务与 CVE，输出表格化结果。 |
+| [**AnyIntruder**](https://github.com/ctkqiang/AnyIntruder) | 基于 libpcap 的轻量级旁路网络入侵检测系统，实时解析 HTTP/HTTPS/SSH 及 SYN Flood 扫描，ncurses 终端高亮告警，并通过 Webhook 推送至 Telegram/Slack/Discord。 |
+| [**灵取证（LQZ）**](https://github.com/ctkqiang/LQZ) | 专业 Android 电子数据取证工具，支持逻辑镜像提取与 SQLite 空闲页数据雕刻恢复，提取通话记录、社交应用数据库，输出符合司法规范的结构化报告。 |
+| **漏洞发现 PoC** | 独立开发 [QuestExploit](https://github.com/ctkqiang/QuestExploit)（Go）用以复现 QuestDB 认证绕过漏洞；构建 CVE-2025-66478 (React2Shell) 检测工具集；完成 libwebp 堆溢出 (Pegasus 利用链) 可行性验证。 |
 
 ### 🧠 AI 与交叉创新
 
 | 项目 | 核心技术与成果 |
 |------|----------------|
-| 🌟 **华佗 AI** | 中药材图像识别深度学习项目，覆盖 80+ 类别、15,000+ 自建数据集，Top-5 准确率超过 **97%**，已在 GitHub 获 130+ Stars 并被多家科研机构采用。 |
-| 🌟 **YanJiAI（烟际AI）** 🆕 | 基于 YOLOv8 + DeepSORT + TensorRT 的多路实时安防监控系统，单张 T4 显卡处理 **16 路 1080P** 视频流，实现入侵、徘徊、跌倒等事件识别与即时告警。 |
-| 🌟 **脑控无人机系统** | 基于 ModularEEG 信号采集，设计 17 字节 P2 协议解析器，优化 nRF52 BLE 连续传输（功耗降低 15%，丢包率降至 0.5%），实现 EEG → MAVLink 飞控闭环。 |
-| 🌟 **马来西亚 OSINT 查询器** | C + libmicrohttpd 构建的轻量级情报聚合服务，封装 PDRM、移民局等本地 API，单次查询响应 <80ms，并发能力 >200 QPS。 |
+| [**华佗 AI（HuatuoAI）**](https://github.com/ctkqiang/HuatuoAI) | 中药材图像识别深度学习项目，覆盖 80+ 类别、15,000+ 自建数据集，Top-5 准确率超过 **97%**，已在 GitHub 获 130+ Stars 并被多家科研机构采用。 |
+| [**烟际 AI（YanJiAI）**](https://github.com/ctkqiang/YanJiAI) | 基于 YOLOv8 + DeepSORT + TensorRT 的多路实时安防监控系统，单张 T4 显卡处理 **16 路 1080P** 视频流，实现入侵、徘徊、跌倒等事件识别与即时告警。 |
+| **脑控无人机系统** | 基于 ModularEEG 信号采集，设计 17 字节 P2 协议解析器，优化 nRF52 BLE 连续传输（功耗降低 15%，丢包率降至 0.5%），实现 EEG → MAVLink 飞控闭环。 |
+| [**马来西亚 OSINT 查询器（MalaysianOSINTAPP）**](https://github.com/ctkqiang/MalaysianOSINTAPP) | C + libmicrohttpd 构建的轻量级情报聚合服务，封装 PDRM、移民局等本地 API，单次查询响应 <80ms，并发能力 >200 QPS。 |
 
-<div align="center">
-<img src="assets/cyber-divider.svg" alt="─── ✦ ───" width="800" />
-</div>
-
-## <img src="https://img.shields.io/badge/💰-支持研究-desc?style=flat&labelColor=0a0a0f&color=ffd700" /> 支 持 我 的 研 究
+## 💰 支持我的研究
 
 *如果我的开源工作或安全研究对您有帮助，欢迎通过以下渠道支持，这将推动更多硬核工具的持续开发。*
 
@@ -183,11 +164,7 @@
 
 </div>
 
-<div align="center">
-<img src="assets/cyber-divider.svg" alt="─── ✦ ───" width="800" />
-</div>
-
-## <img src="https://img.shields.io/badge/🌐-联系方式-desc?style=flat&labelColor=0a0a0f&color=00f0ff" /> 与 我 联 系
+## 🌐 与我联系
 
 <div align="center">
 
@@ -220,11 +197,7 @@
 
 </div>
 
-<div align="center">
-<img src="assets/cyber-divider.svg" alt="─── ✦ ───" width="800" />
-</div>
-
-### 🔐 漏洞赏金与安全研究
+## 🔐 漏洞赏金与安全研究
 
 <div align="center">
 
@@ -238,16 +211,10 @@
 
 <div align="center">
 
-<!-- Footer -->
-<img src="assets/cyber-divider.svg" alt="─── ✦ ───" width="800" />
-
-<br/>
-
 > 🔗 **常驻入口**：个人技术网站 [www.ctkqiang.xin](https://www.ctkqiang.xin) ｜ 所有项目均在此汇集。
 >
 > *以底层视角解构复杂问题，让安全思维内建于每一行代码。*
 >
-> <img src="https://img.shields.io/badge/不认命就是我的命-哪吒-red?style=flat&labelColor=0a0a0f" />
-> <img src="https://img.shields.io/badge/魔童降世-v2025-black?style=flat&labelColor=cc0000" />
+> *不认命，就是我的命。*
 
 </div>
