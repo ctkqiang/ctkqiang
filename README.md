@@ -162,8 +162,6 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ctkqiang/)
 [![Stack Overflow](https://img.shields.io/badge/Stack_Overflow-FE7A16?style=for-the-badge&logo=stack-overflow&logoColor=white)](https://stackoverflow.com/users/10758321/%e9%92%9f%e6%99%ba%e5%bc%ba)
 [![GitCode](https://img.shields.io/badge/GitCode-white?style=for-the-badge&logo=git&logoColor=white&color=red)](https://gitcode.com/ctkqiang_sr)
-[![Fiverr](https://img.shields.io/badge/Fiverr-1DBF73?style=for-the-badge&logo=fiverr&logoColor=white)](https://www.fiverr.com/johnmelodyme)
-[![Upwork](https://img.shields.io/badge/Upwork-6FDA44?style=for-the-badge&logo=upwork&logoColor=white)](https://www.upwork.com/freelancers/~01021ae2c72056a7d4)
 
 ### 社交媒体 & 社区
 
@@ -172,16 +170,12 @@
 [![抖音](https://img.shields.io/badge/抖音-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://v.douyin.com/ifnLNHT7/)
 [![TikTok](https://img.shields.io/badge/TikTok-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@ctkqiang)
 [![微博](https://img.shields.io/badge/微博-E6162D?style=for-the-badge&logo=sina-weibo&logoColor=white)](https://weibo.com/u/7815275485)
-[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/JohnMelodyme/)
-[![X.com](https://img.shields.io/badge/X.com-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/ctkqiang)
+[![X.com](https://img.shields.io/badge/X.com-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/nezha_cyber)
 [![Threads](https://img.shields.io/badge/Threads-000000?style=for-the-badge&logo=threads&logoColor=white)](https://www.threads.net/@ctkqiang)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/ctkqiang)
-[![Reddit](https://img.shields.io/badge/Reddit-FF4500?style=for-the-badge&logo=reddit&logoColor=white)](https://www.reddit.com/user/Johnmelodyme/)
 [![CSDN](https://img.shields.io/badge/CSDN-FF0000?style=for-the-badge&logo=csdn&logoColor=white)](https://blog.csdn.net/tsz520eee?spm=1000.2115.3001.5343)
 [![QQ](https://img.shields.io/badge/QQ-000000?style=for-the-badge&logo=qq&logoColor=white)](https://user.qzone.qq.com/3072486255)
-[![Mastodon](https://img.shields.io/badge/Mastodon-6364FF?style=for-the-badge&logo=mastodon&logoColor=white)](https://mastodon.social/@ctkqiang)
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv/ctkqiang)
-[![Snapchat](https://img.shields.io/badge/Snapchat-FFFC00?style=for-the-badge&logo=snapchat&logoColor=black)](https://www.snapchat.com/add/ctkqiang)
 
 </div>
 
